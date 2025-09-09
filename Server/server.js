@@ -10,22 +10,18 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
-// Simple health check
 app.get("/health", (req, res) => res.json({ ok: true }));
 
-// Create HTTP + Socket.IO server
 const server = http.createServer(app);
 const io = new Server(server, { cors: { origin: true, credentials: true } });
 
-// PeerJS signalling server mounted at /peerjs
 const peerServer = ExpressPeerServer(server, { path: "/" });
 app.use("/peerjs", peerServer);
 
-// --- In-memory stores (Phase 1) ---
 const users = new Map();
 const groups = new Map();
 const channels = new Map();
-// Seed 'super' user (assignment requirement)
+
 const superId = uuidv4();
 users.set(superId, {
   id: superId,
@@ -35,7 +31,6 @@ users.set(superId, {
   groups: [],
 });
 
-// A tiny example endpoint (we'll expand later)
 app.post("/api/auth/login", (req, res) => {
   const { username, password } = req.body || {};
   if (!username || !password)
@@ -60,7 +55,6 @@ app.post("/api/auth/login", (req, res) => {
   res.json(user);
 });
 
-// Minimal socket handlers (will expand later)
 io.on("connection", (socket) => {
   console.log("socket connected", socket.id);
   socket.on("auth:hello", (p) => {
