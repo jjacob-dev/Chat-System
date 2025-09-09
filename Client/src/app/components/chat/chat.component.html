@@ -1,1 +1,28 @@
-<p>chat works!</p>
+<div class="chat-container">
+  <h2>Chat Room</h2>
+
+  <div>
+    <label>Group: </label>
+    <select #groupSelect (change)="selectGroup(groupSelect.value)">
+      <option *ngFor="let group of groups" [value]="group.id">{{ group.name }}</option>
+    </select>
+  </div>
+
+  <div *ngIf="selectedGroup">
+    <label>Channel: </label>
+    <select #channelSelect (change)="selectChannel(channelSelect.value)">
+      <option *ngFor="let channel of channels" [value]="channel.id">{{ channel.name }}</option>
+    </select>
+  </div>
+
+  <div class="messages" *ngIf="selectedChannel">
+    <div *ngFor="let msg of messages">
+      <strong>{{ msg.username }}:</strong> {{ msg.message }}
+    </div>
+  </div>
+
+  <form *ngIf="selectedChannel" (ngSubmit)="sendMessage()">
+    <input type="text" [(ngModel)]="message" name="message" placeholder="Type a message" />
+    <button type="submit">Send</button>
+  </form>
+</div>
