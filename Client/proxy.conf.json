@@ -1,0 +1,17 @@
+{
+  "/api": {
+    "target": "http://localhost:3000",
+    "secure": false,
+    "changeOrigin": true
+  },
+  "/socket.io": {
+    "target": "http://localhost:3000",
+    "ws": true,
+    "secure": false
+  },
+  "/peerjs": {
+    "target": "http://localhost:3000",
+    "ws": true,
+    "secure": false
+  }
+}
