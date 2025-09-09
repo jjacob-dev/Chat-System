@@ -23,7 +23,7 @@ export class Login {
     this.authService.login(this.username, this.password).subscribe({
       next: (user) => {
         console.log('Logged in:', user);
-        this.router.navigate(['/']);
+        this.router.navigate(['/chat']);
       },
       error: (err) => {
         this.error = err.error?.error || 'Login failed';

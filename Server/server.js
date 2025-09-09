@@ -33,26 +33,24 @@ users.set(superId, {
 
 app.post("/api/auth/login", (req, res) => {
   const { username, password } = req.body || {};
-  if (!username || !password)
+
+  if (!username || !password) {
     return res.status(400).json({ error: "Provide username & password" });
-  const existing = Array.from(users.values()).find(
-    (u) => u.username === username
-  );
-  if (existing) {
-    if (existing.username === "super" && password !== "123")
-      return res.status(401).json({ error: "Wrong password" });
-    return res.json(existing);
   }
-  const id = uuidv4();
-  const user = {
-    id,
-    username,
-    email: `${username}@example.com`,
-    roles: ["user"],
-    groups: [],
-  };
-  users.set(id, user);
-  res.json(user);
+
+  // Only allow the initial super user
+  if (username === "super" && password === "123") {
+    return res.json({
+      id: superId,
+      username: "super",
+      email: "super@example.com",
+      roles: ["super"],
+      groups: [],
+    });
+  }
+
+  // Any other username/password is invalid
+  return res.status(401).json({ error: "Invalid username or password" });
 });
 
 io.on("connection", (socket) => {
